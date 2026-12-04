@@ -1,0 +1,28 @@
+# Conda environment for the contour local-maxima (process_shapefile) workflow.
+# Prefer conda-forge for GIS binaries (GDAL / pyogrio / geopandas).
+#
+# Create:
+#   conda env create -f environment.yml
+# Update:
+#   conda env update -f environment.yml --prune
+#
+name: topo-contour-local-maxima
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.11
+  - geopandas>=0.14
+  - pyogrio>=0.7
+  - shapely>=2.0
+  - pyproj
+  - rtree
+  - pandas
+  - numpy
+  - matplotlib
+  - pyyaml
+  - jupyter
+  - notebook
+  - ipykernel
+  - tqdm
+  - pip
