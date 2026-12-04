@@ -1,0 +1,14 @@
+# Prefer installing via Conda_ArcPro/environment.yml on Windows (GDAL wheels).
+# Pip fallback when conda-forge binaries are already available:
+geopandas>=0.14
+pyogrio>=0.7
+shapely>=2.0
+pyproj>=3.5
+rtree>=1.0
+pandas>=2.0
+numpy>=1.24
+matplotlib>=3.7
+PyYAML>=6.0
+jupyter>=1.0
+notebook>=7.0
+tqdm>=4.65

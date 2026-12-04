@@ -1,0 +1,28 @@
+# Contour local-maxima (depression / peak) extractor configuration
+#
+# Supported inputs:
+#   - Shapefile (.shp)
+#   - Esri File Geodatabase folder (.gdb) — set "layer" to the feature class name
+#
+# Optional filters for huge datasets:
+#   bbox: [minx, miny, maxx, maxy]
+#   max_features: 3000
+
+input:
+  file_path: "../../../FINAL-DATASET/2ft_Contours_2018.gdb"
+  layer: "Twoft_MoCo"
+  # bbox: null
+  # max_features: null
+  columns:
+    OBJECTID: id
+    Id: id
+    CONTOUR: elevation
+    Contour: elevation
+    TYPE: type
+    SHAPE_Length: shape_len
+    Shape_Length: shape_len
+    SHAPE_LEN: shape_len
+  columns_subset: ["id", "elevation", "type", "shape_len", "geometry"]
+
+output:
+  file_path: "../data/output/output_2ft_Contours_2018.shp"
