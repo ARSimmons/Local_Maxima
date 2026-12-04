@@ -1,6 +1,7 @@
 # Contour Local Maxima — Project Guide
 
 *`TOPO_RERUN_UPDATE / process_shapefile`*
+**Author:** [ARSimmons](https://github.com/ARSimmons) 
 
 This guide explains the contour processing tools, recent updates, and how to run the workflow on your machine using shapefiles and Esri File Geodatabases.
 
@@ -41,7 +42,7 @@ This project identifies local terrain features from 2-ft contour GIS data, speci
 - Shapefile (`.shp`), such as `example_1.shp` or the Westwood Village sample.
 - Esri File Geodatabase (`.gdb` folder), such as `FINAL-DATASET/2ft_Contours_2018.gdb`, layer `Twoft_MoCo`.
 
-Processing uses GeoPandas, Shapely, and pyogrio (OpenFileGDB). ArcPy and ArcGIS Pro are optional and are not required for the contour algorithm.
+Processing uses GeoPandas, Shapely, and pyogrio (OpenFileGDB). ESRI's ArcPy and ArcGIS Pro are NOT required for the contour algorithm, and it is highly recommended you use the conda environment steps to create and seperate the OS conda python env from the pre-installed version of python (and the dependencies ESRI rely's upon).
 
 ## Goals for This Update
 
@@ -49,15 +50,15 @@ Processing uses GeoPandas, Shapely, and pyogrio (OpenFileGDB). ArcPy and ArcGIS 
 - Replace the older ArcGIS Pro 2.x / Python 3.6 batch dependency installer with a simpler Conda setup (`Conda_ArcPro`).
 - Run the workflow on the `FINAL-DATASET` File Geodatabase and produce output.
 
-## What Was Completed
+## What Was Completed as of 10/2026
 
 - Updated the notebook and `src/process_shapefile.py` for current Python, Shapely 2, and GeoPandas.
 - Added File Geodatabase support via layer name, column mapping, and optional `bbox` and `max_features` filters.
 - Added `Conda_ArcPro/setup_topo_env.bat` and `environment.yml`. The older `setup_arcpy_pro_2_x_new.bat` now forwards to the new script.
 - Verified runs on the example shapefile, Westwood sample, FINAL GDB subset, and full FINAL GDB.
-- Geometry helper unit tests: 16/16 passing.
+- Geometry helper unit tests: 16/16 passing on test run.
 
-### FINAL-DATASET Run Results
+### FINAL-DATASET Run Results (for an example county wide 2-ft dataset)
 
 | Metric | Result |
 | --- | --- |
@@ -182,7 +183,7 @@ Before a full-county run, try one of these options in `process_shapefile.yml` or
 - Limit features: `max_features: 3000`
 - Spatial filter: `bbox: [minx, miny, maxx, maxy]` in the data CRS.
 
-The full FINAL dataset (approximately 1.1 million features) typically takes around one hour or longer.
+The full FINAL test county-wide dataset (approximately 1.1 million features) took around one hour or longer to process on a typical dev machine (i.e. multiple cores and AT LEAST 32 GB of RAM).
 
 ## Configuration Reference
 
