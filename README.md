@@ -30,7 +30,15 @@ This guide explains the contour processing tools, recent updates, and how to run
 
 ## Overview
 
-This project identifies local terrain features from 2-ft contour GIS data (such as the products usually derived from the [USGS 3DEP LiDAR/DEM](#https://registry.opendata.aws/usgs-lidar/) data), specifically the outer contour lines surrounding depressions and related peaks.
+This project identifies local terrain features from 2-ft contour
+GIS data, such as contours derived from the U.S. Geological Survey
+(USGS) 3D Elevation Program (3DEP)
+[LiDAR and Digital Elevation Model (DEM) data](https://registry.opendata.aws/usgs-lidar/).
+
+Specifically, the algorithm identifies the outermost closed contour
+lines delineating topographic depressions and associated peaks,
+providing a reproducible approach to terrain feature extraction
+and geomorphological analysis.
 
 - **Input:** Closed contour rings, each with an elevation value.
 - **Process:** Group nested rings, traverse them from largest to smallest area, and detect elevation drops into depressions and optional rises into interior peaks.
