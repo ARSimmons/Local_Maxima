@@ -1,6 +1,5 @@
 # Contour Local Maxima — Project Guide
 
-*`TOPO_RERUN_UPDATE / process_shapefile`*
 **Author:** [ARSimmons](https://github.com/ARSimmons) 
 
 This guide explains the contour processing tools, recent updates, and how to run the workflow on your machine using shapefiles and Esri File Geodatabases.
@@ -31,7 +30,7 @@ This guide explains the contour processing tools, recent updates, and how to run
 
 ## Overview
 
-This project identifies local terrain features from 2-ft contour GIS data, specifically the outer contour lines surrounding depressions and related peaks.
+This project identifies local terrain features from 2-ft contour GIS data (such as the products usually derived from the [USGS 3DEP LiDAR/DEM](#https://registry.opendata.aws/usgs-lidar/) data), specifically the outer contour lines surrounding depressions and related peaks.
 
 - **Input:** Closed contour rings, each with an elevation value.
 - **Process:** Group nested rings, traverse them from largest to smallest area, and detect elevation drops into depressions and optional rises into interior peaks.
